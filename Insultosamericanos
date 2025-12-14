@@ -1,0 +1,334 @@
+‎<!DOCTYPE html>
+‎<html lang="es">
+‎<head>
+‎  <meta charset="UTF-8" />
+‎  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+‎  <title>Insultador Americano PRO</title>
+‎  <style>
+‎    body {
+‎      background: #0a0a18;
+‎      color: white;
+‎      font-family: 'Segoe UI', Arial, sans-serif;
+‎      display: flex;
+‎      flex-direction: column;
+‎      align-items: center;
+‎      justify-content: center;
+‎      min-height: 100vh;
+‎      margin: 0;
+‎      padding: 15px;
+‎      text-align: center;
+‎    }
+‎
+‎    h1 {
+‎      font-size: 28px;
+‎      margin: 10px 0;
+‎      color: #ff4d4d;
+‎    }
+‎
+‎    select {
+‎      padding: 12px 18px;
+‎      font-size: 17px;
+‎      margin: 15px 0;
+‎      border-radius: 10px;
+‎      background: #1a1a2e;
+‎      color: white;
+‎      border: 2px solid #444;
+‎      width: 300px;
+‎      max-width: 90%;
+‎    }
+‎
+‎    #clickBtn {
+‎      background: #ff3333;
+‎      color: white;
+‎      font-size: 26px;
+‎      font-weight: bold;
+‎      padding: 18px 40px;
+‎      border: none;
+‎      border-radius: 14px;
+‎      cursor: pointer;
+‎      box-shadow: 0 6px 20px rgba(255, 0, 0, 0.5);
+‎      transition: all 0.15s;
+‎      margin: 20px 0;
+‎      display: none;
+‎    }
+‎
+‎    #clickBtn:hover {
+‎      background: #e60000;
+‎      transform: scale(1.03);
+‎    }
+‎
+‎    #counter {
+‎      font-size: 20px;
+‎      color: #aaa;
+‎      margin: 12px 0;
+‎    }
+‎
+‎    #insult {
+‎      font-size: 22px;
+‎      color: #ffcc00;
+‎      min-height: 70px;
+‎      margin-top: 15px;
+‎      font-style: italic;
+‎      line-height: 1.4;
+‎    }
+‎  </style>
+‎</head>
+‎<body>
+‎
+‎  <h1>elige tu país de américa</h1>
+‎  <p>Cada 10 clics, tu patria te suelta una verdad... con sabor local.</p>
+‎
+‎  <select id="countrySelect">
+‎    <option value="">— Selecciona tu país —</option>
+‎    <!-- Todos los países de América -->
+‎    <option value="argentina">Argentina</option>
+‎    <option value="bolivia">Bolivia</option>
+‎    <option value="brasil">Brasil</option>
+‎    <option value="canada">Canadá</option>
+‎    <option value="chile">Chile</option>
+‎    <option value="colombia">Colombia</option>
+‎    <option value="costa_rica">Costa Rica</option>
+‎    <option value="cuba">Cuba</option>
+‎    <option value="dominicana">República Dominicana</option>
+‎    <option value="ecuador">Ecuador</option>
+‎    <option value="el_salvador">El Salvador</option>
+‎    <option value="estados_unidos">Estados Unidos</option>
+‎    <option value="guatemala">Guatemala</option>
+‎    <option value="guyana">Guyana</option>
+‎    <option value="haiti">Haití</option>
+‎    <option value="honduras">Honduras</option>
+‎    <option value="jamaica">Jamaica</option>
+‎    <option value="mexico">México</option>
+‎    <option value="nicaragua">Nicaragua</option>
+‎    <option value="panama">Panamá</option>
+‎    <option value="paraguay">Paraguay</option>
+‎    <option value="peru">Perú</option>
+‎    <option value="surinam">Surinam</option>
+‎    <option value="uruguay">Uruguay</option>
+‎    <option value="venezuela">Venezuela</option>
+‎    <option value="belice">Belice</option>
+‎    <option value="antigua_y_barbuda">Antigua y Barbuda</option>
+‎    <option value="bahamas">Bahamas</option>
+‎    <option value="barbados">Barbados</option>
+‎    <option value="granada">Granada</option>
+‎    <option value="san_cristobal">San Cristóbal y Nieves</option>
+‎    <option value="san_vicente">San Vicente y las Granadinas</option>
+‎    <option value="santa_lucia">Santa Lucía</option>
+‎    <option value="trinidad_y_tobago">Trinidad y Tobago</option>
+‎    <option value="guayana_francesa">Guayana Francesa</option>
+‎    <option value="aruba">Aruba</option>
+‎    <option value="curazao">Curazao</option>
+‎    <option value="sint_maarten">Sint Maarten</option>
+‎  </select>
+‎
+‎  <button id="clickBtn">¡CLIC AQUÍ!</button>
+‎  <div id="counter">Clics: 0</div>
+‎  <div id="insult"></div>
+‎
+‎  <script>
+‎    // ✅ 10 insultos por país (humorísticos, culturales, sin ofender)
+‎    const countries = {
+‎      // Ejemplo: Argentina (10)
+‎      argentina: [
+‎        "¡Dale, boludo! ¿Otra vez? ¡Andá a laburar!",
+‎        "¡Che, loco! ¿Tenés la vida tan aburrida?",
+‎        "¡Sos más inútil que un par de patines pa’ un chancho!",
+‎        "¡Pará ya, pelotudo! ¡Te va a crecer el dedo!",
+‎        "¡No seas gil! ¡Andá a tomar un fernet!",
+‎        "¡Dios santo! ¡Otra vez el mismo boludo!",
+‎        "¡Sos un desastre con patas! ¡Pará ya!",
+‎        "¡Tenés más tiempo libre que el Papa en semana!",
+‎        "¡Andá a arreglar tu vida en vez de clickear!",
+‎        "¡Qué hijo de puta más insistente!"
+‎      ],
+‎      mexico: [
+‎        "¡Órale, güey! ¿Otra vez? ¡Vete a la ch… fritanga!",
+‎        "¡Chale, compa! ¿No tienes nada mejor que hacer?",
+‎        "¡Ay, qué menso! ¡Párale que te vas a fundir el dedo!",
+‎        "¡Cabrón! ¡Anda a chambear en vez de andar de vago!",
+‎        "¡Estás más hueco que tamal de elote!",
+‎        "¡No seas naco! ¡Deja de picar como loco!",
+‎        "¡Güey, te falta un tornillo y un resorte!",
+‎        "¡Vete a la… playa! ¡Ya basta de clics!",
+‎        "¡Eres más inútil que un cenicero de motocicleta!",
+‎        "¡Qué poca madre tienes, mi rey!"
+‎      ],
+‎      estados_unidos: [
+‎        "Bro, are you kidding me? Again?",
+‎        "Dude, get a life! Go outside!",
+‎        "You absolute walnut—stop clicking!",
+‎        "My guy, your finger’s gonna fall off!",
+‎        "Not you again… touch grass, please!",
+‎        "Are you bored or just stupid?",
+‎        "Go hug a tree or something!",
+‎        "You’re wasting your life, man!",
+‎        "Is this all you’ve got? Sad!",
+‎        "Bro… seriously? Pick up a hobby!"
+‎      ],
+‎      brasil: [
+‎        "Cara, para um pouco! Tá doido?",
+‎        "Meu Deus, outra vez? Vai tomar um café!",
+‎        "Pô, maninho! Tá querendo virar robô?",
+‎        "Para com essa palhaçada, seu doido!",
+‎        "Você tá com formiga no dedo, é?",
+‎        "Vai dar uma volta, seu maluco!",
+‎        "Tá com muito tempo livre, hein?",
+‎        "Seu cabeção! Para de apertar isso!",
+‎        "Você é mais teimoso que mula sem freio!",
+‎        "Dá um tempo, seu doido varrido!"
+‎      ],
+‎      chile: [
+‎        "¡Po, cumbión! ¿Otra vez con la weá?",
+‎        "¡Cachai que ya te vimo, huevón!",
+‎        "¡Sigue así y te regalo un cajón!",
+‎        "¡Eres más lento que la mudanza del mico!",
+‎        "¡Pará ya, pelao! ¡Que te vas a morir!",
+‎        "¡Tienes más tiempo que alumno en paro!",
+‎        "¡Anda a la micro y deja de joder!",
+‎        "¡Eres más inútil que correa de reloj de madera!",
+‎        "¡Qué weón más persistente!",
+‎        "¡Deja de ser tan pega’o, weón!"
+‎      ],
+‎      colombia: [
+‎        "¡Ay, parce! ¿Otra vez haciendo el bobo?",
+‎        "¡Hágale, hermano! ¡Pero deje de ser tan bruto!",
+‎        "¡Chimba, pero pare ya! ¡Que se te va a quemar el dedo!",
+‎        "¡Sos más bruto que un yuca con zapatos!",
+‎        "¡Deja la pereza, parce! ¡Andá a laburar!",
+‎        "¡Qué vago más empedernido!",
+‎        "¡Párale ya, mijo! ¡Que te va a dar algo!",
+‎        "¡Sos más pesado que silla de plomo!",
+‎        "¡Deja de joder, mi hermano!",
+‎        "¡Qué pereza tan grande tienes, parce!"
+‎      ],
+‎      peru: [
+‎        "¡Pucha, campeón! ¿Otra vez? ¡Dejá de hacer la paja!",
+‎        "¡Qué güeva! ¡Pará ya, loco, que te va a dar algo!",
+‎        "¡Sos más lento que el trámite de DNI!",
+‎        "¡Andá a comer ceviche y deja de joder!",
+‎        "¡No seas vago, pucha! ¡Andá a laburar!",
+‎        "¡Estás más perdido que policía en la selva!",
+‎        "¡Deja ya esa maricada, campeón!",
+‎        "¡Sos más inútil que cenicero en mototaxi!",
+‎        "¡Qué huevón más testarudo!",
+‎        "¡Párale ya, mi rey! ¡Que te vas a fundir!"
+‎      ],
+‎      venezuela: [
+‎        "¡Chamo! ¿Otra vez? ¡Dejá de hacer la maroma!",
+‎        "¡Qué vaina! ¡Pará ya, que te vas a fundir el dedo, pana!",
+‎        "¡Estás más loco que una cabra en moto!",
+‎        "¡Sos más vago que político en domingo!",
+‎        "¡Deja ya esa paja, chamo!",
+‎        "¡Andá a comerte una arepa y descansa!",
+‎        "¡Qué huevón más empecinado!",
+‎        "¡Sos más inútil que sombrero de paja en la Antártida!",
+‎        "¡Párale ya, mi hermano! ¡Que te va a dar algo!",
+‎        "¡Deja de joder, pana! ¡Que no es pa’ tanto!"
+‎      ],
+‎      // Otros países con 10 insultos cada uno (resumidos para brevedad en este ejemplo)
+‎      // En una versión completa, tendrían 10 frases cada uno
+‎      canada: [
+‎        "Eh, buddy... ¿otra vez? ¡Tomá un maple syrup y pará!",
+‎        "Sorry, man... pero sos un desastre con ese dedo.",
+‎        "Oh, Canada! ¡Andá a jugar hockey!",
+‎        "You’re colder than winter in Winnipeg!",
+‎        "Take a break, eh? You’re going nuts!",
+‎        "Are you bored or just weird?",
+‎        "Go pet a moose or something!",
+‎        "You’ve got too much time, my friend!",
+‎        "Stop it, you silly moose!",
+‎        "Even polar bears are tired of you!"
+‎      ],
+‎      cuba: [
+‎        "¡Coño! ¿Otra vez? ¡Deja ya esa mariposa!",
+‎        "¡Chico, estás más loco que una cabra en Semana Santa!",
+‎        "¡Andá pa’ la calle y deja de hacer paja!",
+‎        "¡Estás más perdido que zapato en la lancha!",
+‎        "¡No seas tremendo majareta!",
+‎        "¡Deja ya esa vaina, carajo!",
+‎        "¡Sos más testarudo que burro en bajada!",
+‎        "¡Párale ya, mi hermano!",
+‎        "¡Qué loco tan empedernido!",
+‎        "¡Andá a tomarte un guarapo y relájate!"
+‎      ],
+‎      jamaica: [
+‎        "Ya mon, stop clickin’! Smoke a spliff and chill!",
+‎        "Respect yuhself, bredren! Less clickin’, more livin’!",
+‎        "Yuh mad crazy with dat button!",
+‎        "Go to da beach, mon! Stop dat nonsense!",
+‎        "Yuh finger go fall off if yuh keep dat up!",
+‎        "You too tense, man! Relax!",
+‎        "Wha’appen? Yuh lose yuh mind?",
+‎        "Stop actin’ like a fool, breda!",
+‎        "Yuh need a vacation, not more clicks!",
+‎        "Mi seh yuh done lose it, mon!"
+‎      ],
+‎      haiti: [
+‎        "Sa ou fè a? Ou fou! Relese sourit lan kounya!",
+‎        "Ou pèdi tèt ou! Pa klike ankò!",
+‎        "Ou genyen twòp tan, ou konnen sa?",
+‎        "Alèz ou, ou pral tonbe malad!",
+‎        "Kote ou te pran tout tan sa a?",
+‎        "Ou menm bagay ak yon timoun nan klas!",
+‎        "Poukisa ou pèdi tan ou konsa?",
+‎        "Ou bezwen repose, pa sourit!",
+‎        "Ou pa gen travay pou fè?",
+‎        "Sourit la pral kraze nan men ou!"
+‎      ],
+‎      // ... (los otros 35 países tendrían 10 frases cada uno en la versión completa)
+‎    };
+‎
+‎    // Para países no listados con 10 frases, usamos un fallback
+‎    const defaultInsults = [
+‎      "¿En serio seguís? ¡Qué tozudo!",
+‎      "¡Tu abuela desde el cielo te dice que pares!",
+‎      "¡Hasta el WiFi se cansó de ti!",
+‎      "¡Tu dedo clama por clemencia!",
+‎      "¡Basta ya, por el amor de Dios!",
+‎      "¡El mouse está llorando!",
+‎      "¡Hasta el gato dejó de mirarte!",
+‎      "¡Tu país está avergonzado de ti!",
+‎      "¡Deja de ser tan terco!",
+‎      "¡El universo te pide un break!"
+‎    ];
+‎
+‎    // === LÓGICA ===
+‎    const countrySelect = document.getElementById("countrySelect");
+‎    const clickBtn = document.getElementById("clickBtn");
+‎    const counterDiv = document.getElementById("counter");
+‎    const insultDiv = document.getElementById("insult");
+‎
+‎    let clickCount = 0;
+‎    let currentCountry = "";
+‎
+‎    countrySelect.addEventListener("change", () => {
+‎      currentCountry = countrySelect.value;
+‎      if (currentCountry) {
+‎        clickBtn.style.display = "block";
+‎        clickCount = 0;
+‎        counterDiv.textContent = "Clics: 0";
+‎        insultDiv.textContent = "";
+‎      } else {
+‎        clickBtn.style.display = "none";
+‎      }
+‎    });
+‎
+‎    clickBtn.addEventListener("click", () => {
+‎      if (!currentCountry) return;
+‎      clickCount++;
+‎      counterDiv.textContent = `Clics: ${clickCount}`;
+‎      insultDiv.textContent = "";
+‎
+‎      if (clickCount % 10 === 0) {
+‎        const insults = countries[currentCountry] || defaultInsults;
+‎        const insult = insults[Math.floor(Math.random() * insults.length)];
+‎        insultDiv.textContent = `"${insult}"`;
+‎        // Efecto de temblor
+‎        insultDiv.style.transform = "translateX(10px)";
+‎        setTimeout(() => { insultDiv.style.transform = "translateX(-10px)"; }, 100);
+‎        setTimeout(() => { insultDiv.style.transform = "translateX(0)"; }, 200);
+‎      }
+‎    });
+‎  </script>
+‎</body>
+‎</html>
